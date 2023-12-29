@@ -29,41 +29,53 @@ on peut en conclure que le problème vient du fichier de configuration named.con
 En examinant le fichier `named.conf` du résolveur, nous constatons l'absence d'une zone qui redirige les requêtes vers "formation.lab".
 ![named.conf](https://github.com/Dimtiri19/image/blob/main/named.jpg)
 Nous procédons donc à l'ajout de la zone de transfert direct ("forward zone") et de la zone de transfert inverse ("reverse zone") dans le fichier `named.conf` du résolveur.
+
 ![zone](https://github.com/Dimtiri19/image/blob/main/zone.jpg)
 
 Suite à cette addition, nous constatons que le ping vers www.formation.lab fonctionne désormais correctement.
+
 ![ping formation.lab](https://github.com/Dimtiri19/image/blob/main/pingfor.PNG)
 ![wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/Capture.PNG)
+
  Mais aussi que la zone reverse fonctionne en utilisant un `dig -x`.
+
 ![dig -x](https://github.com/Dimtiri19/image/blob/main/dig%20-x.PNG)
 ![wireDig-x](https://github.com/Dimtiri19/image/blob/main/wireDig.PNG)
+
 </details>
 
 <details>
 <summary>Troubleshooting 3</summary>
 
 Pour débuter, nous effectuons un ping pour vérifier le bon fonctionnement du résolveur, et nous constatons que la requête aboutit avec succès. La capture Wireshark témoigne également de la présence de la requête DNS.
+
 ![ping_google](https://github.com/Dimtiri19/image/blob/main/pingg.PNG)
 ![wireshark_google](https://github.com/Dimtiri19/image/blob/main/google.PNG)
 
 Le `nslookup` de l'adresse IP 192.168.0.4 renvoie en effet le nom de domaine correspondant, démontrant ainsi que la zone inverse du SOA fonctionne correctement.
+
 ![nslookup](https://github.com/Dimtiri19/image/blob/main/nslookup.jpg)
 
 Lors d'un ping vers "www.formation.lab", nous pouvons effectivement observer la requête du résolveur vers le serveur SOA à travers la trace Wireshark. Cependant, aucune réponse correcte n'est reçue.
+
 ![failure_formation.lab](https://github.com/Dimtiri19/image/blob/main/fail.PNG)
 ![erreur_wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/erreur.PNG)
 
 Il semble donc que le problème réside dans la zone de transfert direct ("forward zone") du SOA.
 Dans le fichier `named.conf` du SOA, il semble que la configuration de la zone de transfert direct ("forward zone") soit correcte.
+
 ![zone_master](https://github.com/Dimtiri19/image/blob/main/zone_master.jpg)
 
 Nous regardons alors dans le fichier zone formation.lab et voyons ces deux erreurs. Il manque des points après les “soa.formation.lab”.
+
 ![bad_zone_formation.lab](https://github.com/Dimtiri19/image/blob/main/bad_zone.jpg)
 
 Après modification:
+
 ![good_zone_formation.lab](https://github.com/Dimtiri19/image/blob/main/goo_zone.jpg)
 
 Maintenant, avec la correction apportée dans le fichier formation.lab, nous constatons que la requête DNS fonctionne correctement lors d'un ping.
+
 ![ping_formation.lab](https://github.com/Dimtiri19/image/blob/main/pingf.PNG)
 ![wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/Capture.PNG)
 
