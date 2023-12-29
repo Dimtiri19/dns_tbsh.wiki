@@ -20,10 +20,14 @@ En premier lieu, nous avons effectué un ping et constaté qu'il fonctionne sans
 
 Cependant, lors de la tentative de ping vers "www.formation.lab", on peut constater que cela échoue.
 
+![ping formation.lab](https://github.com/Dimtiri19/image/blob/main/formquery.PNG)
+
 On peut observer 3 choses dans la trace wireshark:
 1. La requête est bien effectuer au resolver
 2. Le résolver ne connait pas la zone et va donc demander au NS root
 3. Personne ne connait le nom formation.lab
+
+![3 points wireshark](https://github.com/Dimtiri19/image/blob/main/1234.PNG)
 
 on peut en conclure que le problème vient du fichier de configuration named.conf.
 En examinant le fichier `named.conf` du résolveur, nous constatons l'absence d'une zone qui redirige les requêtes vers "formation.lab".
