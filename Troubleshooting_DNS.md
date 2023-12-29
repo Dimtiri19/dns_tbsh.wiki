@@ -4,13 +4,23 @@ _Dimitri Meeùs_
 
 **Première étape :** Tentez de faire un ping vers "www.google.com" pour vérifier le bon fonctionnement du résolveur.
 
-On peut voir que cela n'a pas fonctionné comme prévu. En utilisant la commande `dig` et en spécifiant l'adresse IP du résolveur, nous obtenons une réponse pour "www.google.com". Cela confirme le bon fonctionnement du résolveur.
+![ping_google](https://github.com/Dimtiri19/image/blob/main/unknowgg.PNG)
+![aucune_trace](https://github.com/Dimtiri19/image/blob/main/nothing.PNG)
 
-En exécutant la commande `dig` avec l'adresse IP du résolveur spécifiée, nous obtenons une réponse pour "www.google.com". Cela confirme que le résolveur fonctionne correctement.
+On peut voir que cela n'a pas fonctionné comme prévu. En analysant la trace wireshark, on remarque qu'aucune requête n'a été faite au resolver, cela peut signifier que le client ne connait peut-être pas l'ip du resolveur.
+En exécutant la commande dig avec l'adresse IP du résolveur spécifiée, nous obtenons une réponse pour "www.google.com". Cela confirme que le résolveur fonctionne correctement. 
 
-Il est ainsi apparent que le problème réside dans le DHCP, et il est nécessaire d'ajouter l'option "domain-name-servers 192.168.0.1" pour spécifier l'adresse IP du résolveur par défaut.
+![dig_gg](https://github.com/Dimtiri19/image/blob/main/dig_resolver.jpg)
 
-Suite à la relance du serveur DHCP, nous sommes en mesure de faire un ping vers "www.google.com" depuis le client sans aucun problème. Attention, utilisez la commande `dhcpclient -r` et puis `dhcpclient` dans le directeur pour abandonner son IP et refaire une demande au DHCP.
+Il est ainsi apparent que le problème réside dans le DHCP. En analysant le contenu du fichier dhcpd.conf on remarqu'il n'est pas comlet. Il est nécessaire d'ajouter l'option "domain-name-servers 192.168.0.1" pour spécifier l'adresse IP du résolveur par défaut.
+
+Suite à la relance du serveur DHCP, nous sommes en mesure de faire un ping vers "www.google.com" depuis le client sans aucun problème. Attention, utilisez la commande `dhcpclient -r` et puis `dhcpclient` dans le client pour abandonner son IP et refaire une demande au DHCP afin de recevoir aussi l'ip du resolver.
+
+Nous pouvons observer à présent que le ping vers "www.google.com" se fait correctement.
+
+![ping_google](https://github.com/Dimtiri19/image/blob/main/gg.PNG)
+![wireshark_gg](https://github.com/Dimtiri19/image/blob/main/wgg.PNG)
+
 </details>
 
 <details>
