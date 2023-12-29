@@ -47,13 +47,13 @@ Il semble donc que le problème réside dans la zone de transfert direct ("forwa
 Dans le fichier `named.conf` du SOA, il semble que la configuration de la zone de transfert direct ("forward zone") soit correcte.
 ![zone_master](https://github.com/Dimtiri19/image/blob/main/zone_master.jpg)
 
-Nous regardons alors dans le fichier zone forward et voyons ces deux erreurs. Il manque des points après les “soa.formation.lab”.
+Nous regardons alors dans le fichier zone formation.lab et voyons ces deux erreurs. Il manque des points après les “soa.formation.lab”.
 ![bad_zone_formation.lab](https://github.com/Dimtiri19/image/blob/main/bad_zone.jpg)
 
 Après modification:
 ![good_zone_formation.lab](https://github.com/Dimtiri19/image/blob/main/goo_zone.jpg)
 
-Maintenant, avec la correction apportée dans le fichier de la zone de transfert direct ("forward zone"), nous constatons que la requête DNS fonctionne correctement lors d'un ping.
+Maintenant, avec la correction apportée dans le fichier formation.lab, nous constatons que la requête DNS fonctionne correctement lors d'un ping.
 ![ping_formation.lab](https://github.com/Dimtiri19/image/blob/main/pingf.PNG)
 ![wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/Capture.PNG)
 
