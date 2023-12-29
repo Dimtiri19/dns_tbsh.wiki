@@ -1,7 +1,4 @@
 _Dimitri Meeùs_
-
-## Troubleshooting DNS
-
 <details>
 <summary>Troubleshooting 1</summary>
 
