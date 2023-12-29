@@ -36,7 +36,7 @@ Nous procédons donc à l'ajout de la zone de transfert direct ("forward zone") 
 
 ![zone](https://github.com/Dimtiri19/image/blob/main/zone.jpg)
 
-Suite à cette addition, nous constatons que le ping vers www.formation.lab fonctionne désormais correctement.
+Suite à cette addition, nous constatons que le ping vers "www.formation.lab" fonctionne désormais correctement.
 
 ![ping formation.lab](https://github.com/Dimtiri19/image/blob/main/pingfor.PNG)
 ![wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/Capture.PNG)
