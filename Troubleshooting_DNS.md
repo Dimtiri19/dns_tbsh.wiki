@@ -16,8 +16,14 @@ Il est ainsi apparent que le problème réside dans le DHCP. En analysant le con
 
 ![dhcpd.conf](https://github.com/Dimtiri19/image/blob/main/dhcpd.jpg)
 
-Suite à la relance du serveur DHCP, nous sommes en mesure de faire un ping vers "www.google.com" depuis le client sans aucun problème. Attention, après avoir relancer le dhcp, utilisez la commande `dhclient -r` et puis `dhclient` dans le client pour abandonner son IP et refaire une requête au DHCP afin de recevoir aussi l'IP du resolver.
+Attention, après avoir relancer le dhcp, utilisez la commande `dhclient -r` et puis `dhclient` dans le client pour abandonner son IP et refaire une requête au DHCP afin de recevoir aussi l'IP du resolver.
 
+![dhclient](https://github.com/Dimtiri19/image/blob/main/dhclient.PNG)
+![dora](https://github.com/Dimtiri19/image/blob/main/dora.PNG)
+
+On observe bien dans le trace wireshark le release (l'abandon de l'IP) donc le `dhclient -r`, et puis les 4 étapes (Discover, Offer, Request, Acknoledgment) pour récupérer à nouveau une IP au près du dhcp.
+
+Suite à la relance du serveur DHCP, nous sommes en mesure de faire un ping vers "www.google.com" depuis le client sans aucun problème. 
 ![ping_google](https://github.com/Dimtiri19/image/blob/main/gg.PNG)
 ![wireshark_gg](https://github.com/Dimtiri19/image/blob/main/wgg.PNG)
 
