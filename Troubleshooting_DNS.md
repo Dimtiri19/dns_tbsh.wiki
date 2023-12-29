@@ -31,12 +31,14 @@ On peut observer 3 choses dans la trace wireshark:
 
 on peut en conclure que le problème vient du fichier de configuration named.conf.
 En examinant le fichier `named.conf` du résolveur, nous constatons l'absence d'une zone qui redirige les requêtes vers "formation.lab".
+
 ![named.conf](https://github.com/Dimtiri19/image/blob/main/named.jpg)
+
 Nous procédons donc à l'ajout de la zone de transfert direct ("forward zone") et de la zone de transfert inverse ("reverse zone") dans le fichier `named.conf` du résolveur.
 
 ![zone](https://github.com/Dimtiri19/image/blob/main/zone.jpg)
 
-Suite à cette addition, nous constatons que le ping vers "www.formation.lab" fonctionne désormais correctement.
+Suite à cette cela, nous constatons que le ping vers "www.formation.lab" fonctionne désormais correctement.
 
 ![ping formation.lab](https://github.com/Dimtiri19/image/blob/main/pingfor.PNG)
 ![wireshark_formation.lab](https://github.com/Dimtiri19/image/blob/main/Capture.PNG)
