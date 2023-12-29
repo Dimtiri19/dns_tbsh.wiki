@@ -33,7 +33,7 @@ Suite à cette addition, nous constatons que le ping vers www.formation.lab fonc
 <summary>Troubleshooting 3</summary>
 
 Pour débuter, nous effectuons un ping pour vérifier le bon fonctionnement du résolveur, et nous constatons que la requête aboutit avec succès. La capture Wireshark témoigne également de la présence de la requête DNS.
-![ping_google](https://github.com/Dimtiri19/image/upload/pingg.PNG)
+![ping_google](https://github.com/Dimtiri19/image/blob/main/pingg.PNG)
 
 Le `nslookup` de l'adresse IP 192.168.0.4 renvoie en effet le nom de domaine correspondant, démontrant ainsi que la zone inverse du SOA fonctionne correctement.
 
