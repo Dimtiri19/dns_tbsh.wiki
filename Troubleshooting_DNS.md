@@ -4,8 +4,6 @@ _Dimitri Meeùs_
 
 **Première étape :** Tentez de faire un ping vers "www.google.com" pour vérifier le bon fonctionnement du résolveur.
 
-![](C:\Users\dimit\OneDrive\Images\appli.png)
-
 On peut voir que cela n'a pas fonctionné comme prévu. En utilisant la commande `dig` et en spécifiant l'adresse IP du résolveur, nous obtenons une réponse pour "www.google.com". Cela confirme le bon fonctionnement du résolveur.
 
 En exécutant la commande `dig` avec l'adresse IP du résolveur spécifiée, nous obtenons une réponse pour "www.google.com". Cela confirme que le résolveur fonctionne correctement.
