@@ -33,11 +33,13 @@ Suite à cette addition, nous constatons que le ping vers www.formation.lab fonc
 <summary>Troubleshooting 3</summary>
 
 Pour débuter, nous effectuons un ping pour vérifier le bon fonctionnement du résolveur, et nous constatons que la requête aboutit avec succès. La capture Wireshark témoigne également de la présence de la requête DNS.
+![ping_google](https://github.com/Dimtiri19/image/upload/pingg.PNG)
 
 Le `nslookup` de l'adresse IP 192.168.0.4 renvoie en effet le nom de domaine correspondant, démontrant ainsi que la zone inverse du SOA fonctionne correctement.
 
-Lors d'un ping vers "www.formation.lab", nous pouvons effectivement observer la requête du résolveur vers le serveur SOA à travers la trace Wireshark. Cependant, aucune réponse correcte n'est reçue. Il semble donc que le problème réside dans la zone de transfert direct ("forward zone") du SOA.
+Lors d'un ping vers "www.formation.lab", nous pouvons effectivement observer la requête du résolveur vers le serveur SOA à travers la trace Wireshark. Cependant, aucune réponse correcte n'est reçue.
 
+Il semble donc que le problème réside dans la zone de transfert direct ("forward zone") du SOA.
 Dans le fichier `named.conf` du SOA, il semble que la configuration de la zone de transfert direct ("forward zone") soit correcte.
 
 Nous regardons alors dans le fichier zone forward et voyons ces deux erreurs. Il manque des points après les “soa.formation.lab”.
